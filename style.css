@@ -1,0 +1,22 @@
+body {
+    background: #f4f6f8;
+    font-family: system-ui, Arial, sans-serif;
+}
+
+.counter-card {
+    max-width: 500px;
+    width: 100%;
+    border-radius: 12px;
+}
+
+textarea {
+    resize: none;
+}
+
+.warning {
+    color: #fd7e14; /* Bootstrap orange */
+}
+
+.danger {
+    color: #dc3545; /* Bootstrap red */
+}

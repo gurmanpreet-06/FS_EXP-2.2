@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #textarea {
+            width: 100%;
+            height: 120px;
+            padding: 8px;
+        }
+
+        .warning {
+            color: orange;
+        }
+
+        .danger {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <div class="text">
+        <h2>Character Counter</h2>
+        <textarea id="textarea" placeholder="Write Something..." maxlength="200"></textarea>
+
+        <p>
+            Characters:
+            <span id="count">0</span> / 
+            <span id="max">200</span>
+        </p>
+    </div>
+
+    <script>
+        const textarea = document.getElementById("textarea");
+        const count = document.getElementById("count");
+        const max = 200;
+
+        textarea.addEventListener("input", function () {
+            const length = textarea.value.length;
+            count.textContent = length;
+
+            // Color logic
+            count.classList.remove("warning", "danger");
+
+            if (length > max * 0.8 && length < max) {
+                count.classList.add("warning");
+            }
+
+            if (length === max) {
+                count.classList.add("danger");
+            }
+        });
+    </script>
+</body>
+</html>
